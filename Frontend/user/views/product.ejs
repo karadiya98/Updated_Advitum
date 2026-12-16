@@ -1,0 +1,1921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdVitum Healthcare | Global Nutraceuticals</title>
+    <link rel="icon" type="image/png" href="/tablogo.png?v=10">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+/* ==========================================================================
+   1. ENTERPRISE DESIGN SYSTEM VARIABLES & CORE RESET
+   ========================================================================== */
+:root {
+    --primary: #044E4A;
+    --primary-light: #0B6B65;
+    --primary-dark: #022F2D;
+    --accent: #10B981;
+    --accent-light: #E6FDF5;
+    --dark: #0F172A;
+    --text: #334155;
+    --text-muted: #64748B;
+    --bg-light: #F8FAFC;
+    --bg-glass: rgba(255, 255, 255, 0.85);
+    --white: #FFFFFF;
+    --border: rgba(226, 232, 240, 0.8);
+    
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(4, 78, 74, 0.03);
+    --shadow-md: 0 16px 36px -4px rgba(4, 78, 74, 0.06);
+    --shadow-lg: 0 24px 60px -12px rgba(4, 78, 74, 0.12);
+    
+    --radius-pill: 100px;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+html { 
+    scroll-behavior: smooth; 
+    height: 100%;
+}
+
+body { 
+    font-family: var(--font-main); 
+    color: var(--text); 
+    background-color: var(--bg-light); 
+    line-height: 1.6; 
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 { 
+    font-family: var(--font-heading); 
+    color: var(--dark); 
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: var(--transition); 
+}
+
+main {
+    flex: 1 0 auto;
+    padding-top: 80px;
+}
+
+.wrapper { 
+    max-width: 1280px; 
+    margin: 0 auto; 
+    padding: 0 24px; 
+    width: 100%; 
+}
+
+/* --- Premium Action Controls --- */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+.btn-action.primary {
+    background-color: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(4, 78, 74, 0.18);
+}
+
+.btn-action.primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--primary-light), var(--primary-dark));
+    z-index: -1;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.btn-action.primary:hover::before {
+    opacity: 1;
+}
+
+.btn-action.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(4, 78, 74, 0.28);
+}
+
+/* ==========================================================================
+   2. BRAND ARCHITECTURE LOGO
+   ========================================================================== */
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.creative-logo {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.brand-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-meta h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.brand-meta span {
+    font-size: 0.58rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 4px;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   3. FLOATING NAVIGATION ARCHITECTURE
+   ========================================================================== */
+.nav-anchor {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 80px; 
+    z-index: 1000;
+    padding: 0 32px;
+    background-color: white;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: height 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1440px; 
+    margin: 0 auto;
+}
+
+.nav-linkset {
+    display: flex;
+    align-items: center;
+    gap: 4px; 
+    list-style: none;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link-item {
+    font-size: 0.86rem; 
+    font-weight: 600;   
+    color: var(--text-muted);      
+    padding: 8px 16px; 
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    position: relative;
+    letter-spacing: -0.01em;
+}
+
+.nav-link-item:hover {
+    color: var(--primary);
+    background-color: rgba(4, 78, 74, 0.04);
+}
+
+.nav-link-item.active {
+    color: var(--primary);
+    background-color: var(--accent-light);
+    font-weight: 700;
+}
+
+.dropdown-card {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px); 
+    min-width: 240px; 
+    border-radius: var(--radius-lg);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1010;
+}
+
+.nav-item:hover .dropdown-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(4px);
+}
+
+.dropdown-node a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px; 
+    font-size: 0.84rem; 
+    font-weight: 500;
+    color: var(--text);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+.dropdown-node a:hover {
+    background-color: var(--accent-light);
+    color: var(--primary-light);
+    padding-left: 18px;
+}
+
+.mobile-hamburger {
+    display: none;
+    font-size: 1.4rem; 
+    cursor: pointer;
+    color: var(--dark);
+    background: transparent;
+    border: none;
+    padding: 4px;
+}
+
+/* ==========================================================================
+   4. CATALOG & PRODUCT DISPLAY LAYOUT (EXACT REFERENCE DESIGN)
+   ========================================================================== */
+.catalog-container { 
+    min-height: calc(100vh - 140px);
+    width: 100%; 
+    max-width: 1440px;
+    margin: 28px auto 48px auto; 
+    padding: 0 20px; 
+    display: flex; 
+    flex-direction: column; 
+    overflow: visible; 
+    box-sizing: border-box;
+}
+
+.cat-nav-container { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 15px; 
+    overflow-x: auto; 
+    padding-bottom: 8px; 
+    flex-shrink: 0;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.nav-btn { 
+    padding: 8px 20px; border-radius: 8px; border: 1px solid #e2e8f0; 
+    cursor: pointer; background: #fff; font-size: 0.88rem; font-weight: 500;
+    color: #64748b; transition: all 0.2s; white-space: nowrap; 
+}
+.nav-btn:hover { border-color: #044E4A; color: #044E4A; }
+.nav-btn.active { background: #044E4A; color: #fff; border-color: #044E4A; }
+
+.workspace-layout { 
+    display: grid; 
+    grid-template-columns: minmax(260px, 320px) 1fr; 
+    gap: 20px; 
+    align-items: start;
+}
+
+/* Sidebar List */
+.sidebar-list { 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+    background: #fff; 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden;
+    position: sticky;
+    top: 96px;
+    max-height: calc(100vh - 120px);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-box { padding: 12px; border-bottom: 1px solid #f1f5f9; flex-shrink: 0; }
+.search-box input { 
+    width: 100%; padding: 10px 14px; border: 1px solid #e2e8f0; 
+    border-radius: 8px; font-size: 0.9rem; outline: none;
+}
+.search-box input:focus { border-color: #044E4A; }
+
+.items-list { 
+    list-style: none; overflow-y: auto; flex: 1; 
+}
+.list-item { 
+    padding: 14px 18px; border-bottom: 1px solid #f1f5f9; 
+    cursor: pointer; font-size: 0.9rem; transition: 0.2s;
+    color: #334155; border-left: 4px solid transparent; font-weight: 500;
+    display: flex; flex-direction: column; gap: 2px;
+}
+.list-item-meta {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: #64748b;
+}
+.list-item:hover { background: #f0fdf4; color: #044E4A; }
+.list-item.active { background: #e6fdf5; color: #044E4A; font-weight: 700; border-left: 4px solid #044E4A; }
+
+/* Product Display Panel */
+.display-panel { 
+    border: 1px solid #e2e8f0; 
+    border-radius: 12px; 
+    padding: 28px; 
+    background: #fff; 
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    min-height: 520px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Header Action Row inside Detail View */
+.panel-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.breadcrumb-trail {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.breadcrumb-trail span {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.top-bar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-share {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-share:hover { background: #f8fafc; }
+
+.btn-enquire {
+    background: #2dd4bf;
+    color: #022f2d;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-enquire:hover { background: #14b8a6; color: #fff; }
+
+/* Split Container: Left Info, Right Media */
+.panel-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 400px);
+    gap: 32px;
+    align-items: start;
+}
+
+.product-detail-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.product-title-main {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.market-name-tag {
+    font-size: 0.9rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.detail-block {
+    padding: 14px 16px;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 12px;
+}
+
+.detail-section-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #044E4A;
+    margin-bottom: 6px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.detail-section-body {
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.7;
+}
+
+.benefit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.benefit-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+.benefit-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10B981;
+}
+
+.spec-meta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.spec-meta-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f0fdf9;
+    border: 1px solid #d1fae5;
+}
+
+.product-detail-right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.main-image-box {
+    width: 100%;
+    height: 340px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 16px;
+}
+
+.gallery-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.thumb-item {
+    width: 100%;
+    height: 92px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    cursor: pointer;
+    background: #fff;
+}
+
+.thumb-item.active {
+    border: 2px solid #0d6e69;
+}
+
+.thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+    background: #fff;
+}
+
+/* ==========================================================================
+   5. FOOTER ARCHITECTURE
+   ========================================================================== */
+.footer-architecture {
+    background-color: #020C0B;
+    color: #8A9AAD;
+    padding: 100px 0 40px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(16, 185, 129, 0.15);
+    position: relative;
+    flex-shrink: 0; 
+}
+
+.footer-matrix-pipeline {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+    gap: 64px;
+    margin-bottom: 80px;
+}
+
+.footer-anchor-identity h3 {
+    color: var(--white);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.footer-anchor-identity p {
+    line-height: 1.7;
+    color: #9494A1;
+}
+
+.footer-social-channels {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.footer-social-channels a {
+    width: 42px;
+    height: 42px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9494A1;
+    font-size: 1.1rem;
+}
+
+.footer-link-group h4 {
+    color: var(--white);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    font-weight: 700;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-link-group h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 24px;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+.footer-link-group ul {
+    list-style: none;
+}
+
+.footer-link-group ul li {
+    margin-bottom: 14px;
+}
+
+.footer-address-nodes li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+}
+
+.footer-address-nodes li i {
+    color: var(--accent);
+    font-size: 1rem;
+    background: rgba(16, 185, 129, 0.06);
+    padding: 10px;
+    border-radius: var(--radius-md);
+}
+
+.footer-signature-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.85rem;
+    color: #61616A;
+}
+
+/* Responsiveness */
+@media (max-width: 991px) {
+    .workspace-layout { grid-template-columns: 1fr; }
+    .panel-content-grid { grid-template-columns: 1fr; }
+    .catalog-container { min-height: 0; margin: 16px auto 32px; padding: 0 16px; }
+    .sidebar-list { position: static; max-height: 280px; }
+    .display-panel { min-height: 0; padding: 18px; }
+    .product-detail-right { order: -1; }
+    .main-image-box { height: 260px; }
+    .panel-top-bar { align-items: flex-start; }
+    .top-bar-actions { width: 100%; }
+    .btn-share, .btn-enquire { flex: 1; justify-content: center; }
+    .product-title-main { font-size: 1.45rem; }
+    .spec-meta-row { grid-template-columns: 1fr; }
+    .footer-matrix-pipeline { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+@media (max-width: 600px) {
+    .footer-matrix-pipeline { grid-template-columns: 1fr; }
+    .catalog-container { padding: 0 12px; }
+    .main-image-box { height: 220px; }
+    .thumb-item { height: 72px; }
+    .breadcrumb-trail { font-size: 0.78rem; line-height: 1.45; }
+}
+
+
+:root {
+    --primary: #044E4A;
+    --primary-light: #0B6B65;
+    --primary-dark: #022F2D;
+    --accent: #10B981;
+    --accent-light: #E6FDF5;
+    --dark: #0F172A;
+    --text: #334155;
+    --text-muted: #64748B;
+    --bg-light: #F8FAFC;
+    --bg-glass: rgba(255, 255, 255, 0.85);
+    --white: #FFFFFF;
+    --border: rgba(226, 232, 240, 0.8);
+    
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+    
+    --shadow-sm: 0 4px 6px -1px rgba(4, 78, 74, 0.03);
+    --shadow-md: 0 16px 36px -4px rgba(4, 78, 74, 0.06);
+    --shadow-lg: 0 24px 60px -12px rgba(4, 78, 74, 0.12);
+    
+    --radius-pill: 100px;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+html { 
+    scroll-behavior: smooth; 
+    height: 100%;
+}
+
+body { 
+    font-family: var(--font-main); 
+    color: var(--text); 
+    background-color: var(--bg-light); 
+    line-height: 1.6; 
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 { 
+    font-family: var(--font-heading); 
+    color: var(--dark); 
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: var(--transition); 
+}
+
+main {
+    flex: 1 0 auto;
+    padding-top: 80px; /* Synchronized with new structural desktop navbar height */
+}
+
+.wrapper { 
+    max-width: 1280px; 
+    margin: 0 auto; 
+    padding: 0 24px; 
+    width: 100%; 
+}
+
+/* --- Premium Action Controls --- */
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    letter-spacing: 0.3px;
+}
+
+.btn-action.primary {
+    background-color: var(--primary);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(4, 78, 74, 0.18);
+}
+
+.btn-action.primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, var(--primary-light), var(--primary-dark));
+    z-index: -1;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.btn-action.primary:hover::before {
+    opacity: 1;
+}
+
+.btn-action.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(4, 78, 74, 0.28);
+}
+
+/* ==========================================================================
+   2. BRAND ARCHITECTURE LOGO (OPTIMIZED FOR EXACT ALIGNMENT)
+   ========================================================================== */
+.brand-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.creative-logo {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.brand-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand-meta h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.brand-meta span {
+    font-size: 0.58rem;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 4px;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   3. FLOATING NAVIGATION ARCHITECTURE (DESKTOP REFACTOR)
+   ========================================================================== */
+.nav-anchor {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100%;
+    height: 80px; 
+    z-index: 1000;
+    padding: 0 32px;
+    background-color: white;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: height 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.nav-anchor.scrolled {
+    height: 68px;
+    background-color: rgba(255, 255, 255, 0.96);
+    box-shadow: var(--shadow-md);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1440px; 
+    margin: 0 auto;
+}
+
+.nav-linkset {
+    display: flex;
+    align-items: center;
+    gap: 4px; 
+    list-style: none;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link-item {
+    font-size: 0.86rem; 
+    font-weight: 600;   
+    color: var(--text-muted);      
+    padding: 8px 16px; 
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    position: relative;
+    letter-spacing: -0.01em;
+}
+
+.nav-link-item i {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* --- State Anchoring System --- */
+
+/* Normal Layer Reset (Handled by base color definitions) */
+
+/* Hover Layer State */
+.nav-link-item:hover {
+    color: var(--primary);
+    background-color: rgba(4, 78, 74, 0.04);
+}
+
+.nav-link-item:hover i {
+    color: var(--primary);
+}
+
+/* Active State Layer Anchor */
+.nav-link-item.active {
+    color: var(--primary);
+    background-color: var(--accent-light);
+    font-weight: 700;
+}
+
+.nav-link-item.active i {
+    color: var(--primary);
+}
+
+.nav-item:hover .nav-link-item i {
+    transform: rotate(180deg);
+}
+
+.nav-actions-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.lang-switcher {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+}
+
+.lang-switcher:hover {
+    color: var(--primary);
+    background-color: rgba(4, 78, 74, 0.04);
+}
+
+.btn-contact {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--white);
+    background-color: var(--primary); 
+    padding: 10px 20px;
+    border-radius: var(--radius-pill); 
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(4, 78, 74, 0.12);
+}
+
+.btn-contact:hover {
+    background-color: var(--primary-light); 
+    box-shadow: 0 6px 18px rgba(4, 78, 74, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Premium Desktop Hover Dropdowns */
+.dropdown-card {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px); 
+    min-width: 240px; 
+    border-radius: var(--radius-lg);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+    z-index: 1010;
+}
+
+.nav-item:hover .dropdown-card {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(4px);
+}
+
+.dropdown-node a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px; 
+    font-size: 0.84rem; 
+    font-weight: 500;
+    color: var(--text);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+.dropdown-node a:hover {
+    background-color: var(--accent-light);
+    color: var(--primary-light);
+    padding-left: 18px;
+}
+
+.mobile-hamburger {
+    display: none;
+    font-size: 1.4rem; 
+    cursor: pointer;
+    color: var(--dark);
+    background: transparent;
+    border: none;
+    padding: 4px;
+    transition: transform 0.2s ease;
+}
+
+/* ==========================================================================
+   4. MODERN FOOTER PIPELINE
+   ========================================================================== */
+.footer-architecture {
+    background-color: #020C0B;
+    color: #8A9AAD;
+    padding: 100px 0 40px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(16, 185, 129, 0.15);
+    position: relative;
+    flex-shrink: 0; 
+}
+
+.footer-matrix-pipeline {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 0.8fr 1fr;
+    gap: 64px;
+    margin-bottom: 80px;
+}
+
+.footer-anchor-identity h3 {
+    color: var(--white);
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.footer-anchor-identity p {
+    line-height: 1.7;
+    color: #9494A1;
+}
+
+.footer-social-channels {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.footer-social-channels a {
+    width: 42px;
+    height: 42px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9494A1;
+    font-size: 1.1rem;
+}
+
+.footer-social-channels a:hover {
+    background-color: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+}
+
+.footer-link-group h4 {
+    color: var(--white);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    font-weight: 700;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-link-group h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 24px;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+.footer-link-group ul {
+    list-style: none;
+}
+
+.footer-link-group ul li {
+    margin-bottom: 14px;
+}
+
+.footer-link-group ul li a {
+    color: #8A9AAD;
+    display: inline-block;
+}
+
+.footer-link-group ul li a:hover {
+    color: var(--white);
+    transform: translateX(4px);
+}
+
+.footer-address-nodes li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px !important;
+}
+
+.footer-address-nodes li i {
+    color: var(--accent);
+    font-size: 1rem;
+    background: rgba(16, 185, 129, 0.06);
+    padding: 10px;
+    border-radius: var(--radius-md);
+}
+
+.footer-address-nodes div strong {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--white);
+    margin-bottom: 4px;
+}
+
+.footer-address-nodes div span, 
+.footer-address-nodes div a {
+    color: #9494A1;
+    line-height: 1.5;
+}
+
+.footer-signature-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 0.85rem;
+    color: #61616A;
+}
+
+.designer-tag-container {
+    display: flex;
+    align-items: center;
+    background-color: rgba(4, 78, 74, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.08);
+    border-radius: var(--radius-pill);
+    padding: 8px 20px;
+}
+
+.designer-tag-container a {
+    color: var(--accent);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.designer-tag-container a:hover {
+    color: var(--white);
+}
+
+/* ==========================================================================
+   5. BREAKPOINT RESPONSIVE GRID MATRIX & COMPRESSION FIXES
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .nav-anchor {
+        padding: 0 24px;
+    }
+    .footer-matrix-pipeline {
+        grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+        gap: 32px;
+    }
+}
+
+/* --- Tablet / Large Mobile Viewports --- */
+@media (max-width: 991px) {
+    main {
+        padding-top: 72px; /* Aligns smoothly with new structural responsive height bounds */
+    }
+
+    .mobile-hamburger {
+        display: block;
+    }
+
+    /* Fixed Layout Footprint Preservation */
+    .brand-wrapper {
+        min-width: 0;
+        max-width: 75%;
+    }
+
+    .creative-logo {
+        width: 38px !important;    
+        height: 38px !important;   
+        flex-shrink: 0 !important; 
+    }
+
+    .brand-logo-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important; 
+    }
+
+    .brand-meta h2 {
+        font-size: 1.1rem;
+    }
+
+    .nav-anchor {
+        height: 72px;
+        padding: 0 24px;
+    }
+
+    /* Sliding Navigation Drawer Structure */
+    .nav-linkset {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        height: calc(100vh - 72px);
+        background: #021715; 
+        flex-direction: column;
+        align-items: stretch;
+        padding: 32px 24px;
+        gap: 12px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.35s;
+        z-index: 999;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .nav-linkset::before {
+        content: 'DISTRIBUTION DIRECTORY';
+        display: block;
+        font-size: 0.65rem;
+        letter-spacing: 1.5px;
+        color: rgba(16, 185, 129, 0.6);
+        font-weight: 700;
+        margin-bottom: 4px;
+        padding-left: 12px;
+    }
+
+    /* Drawer Visibility Modifier State */
+    .nav-anchor.open-viewport .nav-linkset {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-actions-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .lang-switcher {
+        color: rgba(255, 255, 255, 0.8);
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 12px;
+        border-radius: var(--radius-md);
+    }
+
+    .btn-contact {
+        width: 100%;
+        padding: 12px;
+        border-radius: var(--radius-md);
+    }
+
+    /* Drawer Item Typography Real Estate Overrides */
+    .nav-link-item {
+        width: 100%;
+        color: rgba(255, 255, 255, 0.75);
+        padding: 12px 18px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: var(--radius-md);
+        justify-content: space-between;
+        font-size: 0.9rem;
+    }
+
+    .nav-link-item:hover,
+    .nav-link-item.active,
+    .nav-item.mobile-active .nav-link-item {
+        color: var(--white);
+        background-color: rgba(16, 185, 129, 0.15);
+        border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .nav-link-item i {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-item.mobile-active .nav-link-item i {
+        transform: rotate(180deg);
+        color: var(--accent);
+    }
+
+    /* Mobile Accordion Dropdowns */
+    .dropdown-card {
+        position: static;
+        transform: none !important;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        background: rgba(0, 0, 0, 0.2);
+        box-shadow: none;
+        border: none;
+        padding: 4px;
+        display: none;
+        border-left: 2px solid var(--accent);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+        width: 100%;
+        margin-top: -4px;
+    }
+
+    .nav-item.mobile-active .dropdown-card {
+        display: block;
+    }
+
+    .dropdown-node a {
+        color: rgba(255, 255, 255, 0.65);
+        padding: 10px 16px;
+        font-size: 0.84rem;
+    }
+
+    .dropdown-node a:hover {
+        background: transparent;
+        color: var(--white);
+        padding-left: 20px;
+    }
+
+    /* Open Navigation Header Override Theme */
+    .nav-anchor.open-viewport {
+        background-color: #021715 !important;
+        border-color: rgba(255, 255, 255, 0.05);
+    }
+    
+    .nav-anchor.open-viewport .brand-meta h2,
+    .nav-anchor.open-viewport .mobile-hamburger { 
+        color: var(--white); 
+    }
+    
+    .btn-blog-container {
+        width: 100%;
+    }
+    
+    .btn-blog-container .btn-action {
+        width: 100%;
+        padding: 12px;
+        border-radius: var(--radius-md);
+    }
+
+    .footer-matrix-pipeline {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+    }
+}
+
+/* --- Mobile Viewports (600px Breakpoint) --- */
+@media (max-width: 600px) {
+    .footer-matrix-pipeline {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .footer-anchor-identity h3 {
+        font-size: 1.45rem;
+    }
+    .footer-signature-row {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+    }
+    .designer-tag-container {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+   <header class="nav-anchor" id="mainHeader" >
+    <div class="nav-container" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; min-height: 70px;">
+        
+        <!-- Logo Wrapper with Proper Height & Scaling -->
+          <div class="brand-wrapper" onclick="window.location.href='/home'" style="cursor: pointer; display: flex; align-items: center; flex-shrink: 0;">
+                 <div class="creative-logo" style="display: flex; align-items: center; height: 100%;">
+               <img src="/new_logo.png?v=11" alt="AdVitum Healthcare Logo" class="brand-logo-img" style="height: 50px !important; min-height: 50px !important; width: auto !important; max-height: none !important; display: block !important;">
+                    </div>
+        </div>
+        
+        <button class="mobile-hamburger" id="menuToggle" aria-label="Open Navigation">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+        
+        <nav class="nav-linkset" id="navLinkset">
+            <div class="nav-item">
+                <a href="/" class="nav-link-item">Home</a>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/company" class="nav-link-item" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: inherit;">
+                    Company <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-card">
+                    <li class="dropdown-node"><a href="/company">About Us <i class="fa-solid fa-arrow-right"></i></a></li>
+                    <li class="dropdown-node"><a href="/company">Why AdVitum? <i class="fa-solid fa-arrow-right"></i></a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/services" class="nav-link-item" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: inherit;">
+                    Services <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                <ul class="dropdown-card">
+                    <li class="dropdown-node"><a href="/services">Private Label Setup <i class="fa-solid fa-arrow-right"></i></a></li>
+                    <li class="dropdown-node"><a href="/services">Export Services <i class="fa-solid fa-arrow-right"></i></a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/product" class="nav-link-item active" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: inherit;">
+                    Products <i class="fa-solid fa-chevron-down"></i>
+                </a>
+                 <ul class="dropdown-card">
+                    <li class="dropdown-node"><a href="/product">Pharmaceutical <i class="fa-solid fa-arrow-right"></i></a></li>
+                    <li class="dropdown-node"><a href="/product">Nutraceutical <i class="fa-solid fa-arrow-right"></i></a></li>
+                </ul>
+            </div>
+            
+            <div class="nav-item">
+                <a href="/certifications" class="nav-link-item">Certifications</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="/division" class="nav-link-item">Pharma Division</a>
+            </div>
+
+            <div class="nav-item">
+                <a href="/blog" class="nav-link-item">Blog</a>
+            </div>
+            
+            <div class="nav-item btn-blog-container">
+                <a href="/contact" class="btn-action primary">Contact</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+    <script id="data-store" type="application/json">
+<%- JSON.stringify(items) %>
+</script>
+
+<div class="catalog-container">
+    <!-- Category Navbar -->
+    <nav class="cat-nav-container" id="categoryNav">
+        <button class="nav-btn active" data-id="all">All Inventory</button>
+        <% categories.forEach(category => { %>
+            <button class="nav-btn" data-id="<%= category._id %>"><%= category.name %></button>
+        <% }) %>
+    </nav>
+
+    <div class="workspace-layout">
+
+        <!-- Sidebar Items List -->
+        <aside class="sidebar-list">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            <ul id="itemsContainer" class="items-list"></ul>
+        </aside>
+
+        <!-- Display Panel -->
+        <main class="display-panel" id="displayPanel">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #64748b;">
+                <h3>Select a product to view details</h3>
+            </div>
+        </main>
+
+    </div>
+</div>
+
+
+<footer class="footer-architecture" style="width: 100%; max-width: 100%; margin: 0; padding: clamp(36px, 4.5vw, 60px) clamp(14px, 3vw, 40px) clamp(18px, 2.5vw, 28px) clamp(14px, 3vw, 40px); box-sizing: border-box; overflow-x: clip;">
+    <div class="wrapper" style="width: 100%; max-width: 100% !important; margin: 0 !important; padding: 0 !important; box-sizing: border-box;">
+        <div class="footer-matrix-pipeline" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: clamp(24px, 3vw, 40px); width: 100%; margin: 0; padding-bottom: 28px; box-sizing: border-box;">
+            
+            <div class="footer-anchor-identity" style="flex: 1.4 1 min(100%, 300px); min-width: 0; box-sizing: border-box;">
+                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                    <img src="/tablogo.png?v=10" alt="AdVitum Healthcare Logo" style="height: 38px; width: auto; object-fit: contain; display: block; flex-shrink: 0;">
+                    <h3 style="margin: 0;">AdVitum Healthcare</h3>
+                </div>
+                <p style="margin: 0 0 14px 0; line-height: 1.6; max-width: 440px; overflow-wrap: break-word;">An institutional-grade healthcare export framework operating from India, provisioning bespoke nutraceutical manufacturing and future pharmaceutical products across international domains.</p>
+                <div class="footer-social-channels" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                    <a href="https://www.linkedin.com/company/advitum-healthcare/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://wa.me/919898265440" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" aria-label="Global Web"><i class="fa-solid fa-globe"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-link-group" style="flex: 1 1 min(100%, 190px); min-width: 0; box-sizing: border-box;">
+                <h4 style="margin: 0 0 14px 0;">Quick links</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px;">
+                    <li><a href="/">Home Gateway</a></li>
+                    <li><a href="/product">Nutraceutical Formulations</a></li>
+                    <li><a href="/company">About Company</a></li>
+                    <li><a href="/certifications">Global Regulatory Profiles</a></li>
+                    <li><a href="/blog">Corporate Insights</a></li>
+                    <li><a href="/contact">Initiate Trade Desk</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-link-group" style="flex: 0.9 1 min(100%, 160px); min-width: 0; box-sizing: border-box;">
+                <h4 style="margin: 0 0 14px 0;">Product's</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px;">
+                    <li><a href="/product">Pharmaceutical</a></li>
+                    <li><a href="/product">Nutraceutical</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-link-group" style="flex: 1.5 1 min(100%, 280px); min-width: 0; box-sizing: border-box;">
+                <h4 style="margin: 0 0 14px 0;">Contact Information</h4>
+                <ul class="footer-address-nodes" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; width: 100%; box-sizing: border-box;">
+                    <li style="display: flex; align-items: flex-start; gap: 10px;">
+                        <img src="/Home/37-email (1).png" alt="Communications" style="width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; margin-top: 2px;">
+                        <div style="flex: 1 1 0; min-width: 0;">
+                            <strong style="display: block; margin-bottom: 2px;">Communications</strong>
+                            <a href="mailto:info@advitumhealthcare.com" style="word-break: break-word; overflow-wrap: anywhere;">info@advitumhealthcare.com</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 10px;">
+                        <img src="/Home/38-whatsapp (1).png" alt="WhatsApp Trade Gateway" style="width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; margin-top: 2px;">
+                        <div style="flex: 1 1 0; min-width: 0;">
+                            <strong style="display: block; margin-bottom: 2px;">WhatsApp Trade Gateway</strong>
+                            <a href="https://wa.me/919898265440" target="_blank" rel="noopener noreferrer">+91 98982 65440</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 10px;">
+                        <img src="/Home/39-phone (1).png" alt="Voice Trunk Desk" style="width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; margin-top: 2px;">
+                        <div style="flex: 1 1 0; min-width: 0;">
+                            <strong style="display: block; margin-bottom: 2px;">Voice Trunk Desk</strong>
+                            <a href="tel:+919898265440">+91 98982 65440</a>
+                        </div>
+                    </li>
+                    <li style="display: flex; align-items: flex-start; gap: 10px;">
+                        <img src="/Home/40-address (1).png" alt="Corporate Headquarters" style="width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; margin-top: 2px;">
+                        <div style="flex: 1 1 0; min-width: 0;">
+                            <strong style="display: block; margin-bottom: 2px;">Corporate Headquarters</strong>
+                            <span style="display: block; line-height: 1.5; overflow-wrap: break-word;">Siddhi Vinayak Business Park, Makarba, S.G. Road, Ahmedabad (380051), Gujarat, India</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-signature-row" style="width: 100%; margin: 0; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; box-sizing: border-box;">
+            <div>&copy; 2026 AdVitum Healthcare, All Rights Reserved.</div>
+        </div>
+    </div>
+</footer>
+
+
+    <!-- LOGIC SCRIPT -->
+    <!-- LOGIC SCRIPT -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const items = JSON.parse(document.getElementById('data-store').textContent);
+        const itemsContainer = document.getElementById('itemsContainer');
+        const displayPanel = document.getElementById('displayPanel');
+        const searchInput = document.getElementById('searchInput');
+        const navBtns = document.querySelectorAll('.nav-btn');
+
+        let activeCategory = 'all';
+        let selectedItemId = null;
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function benefitLines(product) {
+            if (Array.isArray(product.benefits)) {
+                return product.benefits.map(b => String(b).replace(/^\s*[-•*]\s*/, '').trim()).filter(Boolean);
+            }
+            return String(product.benefits || '')
+                .split(/\r?\n/)
+                .map(line => line.replace(/^\s*[-•*]\s*/, '').trim())
+                .filter(Boolean);
+        }
+
+        function updateList() {
+            const query = searchInput.value.trim().toLowerCase();
+            const filtered = items.filter(item => {
+                const catId = item.category && item.category._id ? String(item.category._id) : '';
+                const matchCat = activeCategory === 'all' || catId === String(activeCategory);
+                const haystack = [
+                    item.name,
+                    item.composition,
+                    item.dosageForm,
+                    item.overview
+                ].join(' ').toLowerCase();
+                return matchCat && (!query || haystack.includes(query));
+            });
+
+            if (filtered.length > 0) {
+                itemsContainer.innerHTML = filtered.map(item => `
+                    <li class="list-item ${selectedItemId === item._id ? 'active' : ''}" onclick="showDetail('${item._id}')">
+                        <span>${escapeHtml(item.name)}</span>
+                        ${item.dosageForm ? `<span class="list-item-meta">${escapeHtml(item.dosageForm)}</span>` : ''}
+                    </li>
+                `).join('');
+
+                const exists = filtered.some(i => i._id === selectedItemId);
+                if (!selectedItemId || !exists) {
+                    showDetail(filtered[0]._id);
+                }
+            } else {
+                itemsContainer.innerHTML = '<li style="padding:20px; color:#64748b;">No products found.</li>';
+                displayPanel.innerHTML = '<div style="display:flex; align-items:center; justify-content:center; min-height:240px; color:#64748b;"><h3>No product selected</h3></div>';
+            }
+        }
+
+        window.showDetail = function(id) {
+            selectedItemId = id;
+            const product = items.find(i => i._id === id);
+            if (!product) return;
+
+            document.querySelectorAll('.list-item').forEach(el => el.classList.remove('active'));
+            const currentSelectedLi = Array.from(document.querySelectorAll('.list-item'))
+                .find(el => el.getAttribute('onclick')?.includes(id));
+            if (currentSelectedLi) currentSelectedLi.classList.add('active');
+
+            const catName = product.category ? product.category.name : 'Products';
+            const imageList = (Array.isArray(product.images) ? product.images : [])
+                .filter(img => img && String(img).trim() !== '')
+                .slice(0, 3);
+
+            const benefits = benefitLines(product);
+            const benefitsHTML = benefits.length
+                ? `<ul class="benefit-list">${benefits.map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>`
+                : `<div class="detail-section-body">—</div>`;
+
+            const galleryHTML = imageList.length
+                ? `
+                    <div class="main-image-box">
+                        <img id="mainDisplayImg" src="${escapeHtml(imageList[0])}" alt="${escapeHtml(product.name)}">
+                    </div>
+                    <div class="gallery-thumbnails">
+                        ${imageList.map((img, index) => `
+                            <div class="thumb-item ${index === 0 ? 'active' : ''}" data-src="${escapeHtml(img)}">
+                                <img src="${escapeHtml(img)}" alt="${escapeHtml(product.name)} ${index + 1}">
+                            </div>
+                        `).join('')}
+                    </div>`
+                : `<div class="main-image-box"><span style="color:#94a3b8;font-weight:600;">No images uploaded</span></div>`;
+
+            displayPanel.innerHTML = `
+                <div class="panel-top-bar">
+                    <div class="breadcrumb-trail">
+                        ${escapeHtml(catName)} / <span>${escapeHtml(product.name)}</span>
+                    </div>
+                    <div class="top-bar-actions">
+                        <button class="btn-share" type="button" onclick="copyShareLink()"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                        <button class="btn-enquire" type="button" onclick="window.location.href='/contact'"><i class="fa-regular fa-comment-dots"></i> Enquire</button>
+                    </div>
+                </div>
+
+                <div class="panel-content-grid">
+                    <div class="product-detail-left">
+                        <h2 class="product-title-main">${escapeHtml(product.name)}</h2>
+
+                        <div class="detail-block">
+                            <div class="detail-section-title">Overview</div>
+                            <div class="detail-section-body">${escapeHtml(product.overview || '—')}</div>
+                        </div>
+
+                        <div class="detail-block">
+                            <div class="detail-section-title">Composition</div>
+                            <div class="detail-section-body">${escapeHtml(product.composition || '—')}</div>
+                        </div>
+
+                        <div class="detail-block">
+                            <div class="detail-section-title">Benefits</div>
+                            ${benefitsHTML}
+                        </div>
+
+                        <div class="spec-meta-row">
+                            <div class="spec-meta-box">
+                                <div class="detail-section-title">Dosage Form</div>
+                                <div class="detail-section-body">${escapeHtml(product.dosageForm || '—')}</div>
+                            </div>
+                            <div class="spec-meta-box">
+                                <div class="detail-section-title">Packaging</div>
+                                <div class="detail-section-body">${escapeHtml(product.packaging || '—')}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-detail-right">
+                        ${galleryHTML}
+                    </div>
+                </div>
+            `;
+
+            displayPanel.querySelectorAll('.thumb-item').forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    const src = thumb.getAttribute('data-src');
+                    const mainImg = document.getElementById('mainDisplayImg');
+                    if (mainImg && src) mainImg.src = src;
+                    displayPanel.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+                    thumb.classList.add('active');
+                });
+            });
+
+            if (window.innerWidth <= 991) {
+                displayPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+
+        // Share Feature Helper
+        window.copyShareLink = function() {
+            navigator.clipboard.writeText(window.location.href);
+            alert('Product link copied to clipboard!');
+        };
+
+        // Event Listeners for Category Navigation
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                navBtns.forEach(b => b.classList.remove('active'));
+                e.currentTarget.classList.add('active');
+                activeCategory = e.currentTarget.getAttribute('data-id');
+                selectedItemId = null;
+                updateList();
+            });
+        });
+
+        // Search Input Listener
+        searchInput.addEventListener('input', updateList);
+
+        // Initial Dynamic Load
+        updateList();
+    });
+
+      document.addEventListener("DOMContentLoaded", () => {
+            const mainNavbar = document.querySelector('.nav-anchor');
+            const menuToggle = document.querySelector('#menuToggle');
+            const navLinkItems = document.querySelectorAll('.nav-link-item');
+
+            // 1. Scroll State Matrix Watcher
+            const syncScrollState = () => {
+                if (window.scrollY > 20) {
+                    mainNavbar.classList.add('scrolled');
+                } else {
+                    mainNavbar.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', syncScrollState, { passive: true });
+            syncScrollState();
+
+            // 2. Mobile Dashboard Drawer Viewport Control
+            if (menuToggle && mainNavbar) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    mainNavbar.classList.toggle('open-viewport');
+                    
+                    if (mainNavbar.classList.contains('open-viewport')) {
+                        document.body.style.overflow = 'hidden';
+                        menuToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    } else {
+                        document.body.style.overflow = '';
+                        menuToggle.innerHTML = '<i class="fa-solid fa-bars-staggered"></i>';
+                    }
+                });
+            }
+
+            // 3. Mobile Sub-link Accordion Engine
+            navLinkItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 991) {
+                        const hasDropdown = item.parentElement.querySelector('.dropdown-card');
+                        if (hasDropdown) {
+                            e.preventDefault();
+                            const activeNode = item.parentElement;
+                            
+                            document.querySelectorAll('.nav-item').forEach(node => {
+                                if(node !== activeNode) node.classList.remove('mobile-active');
+                            });
+
+                            activeNode.classList.toggle('mobile-active');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Inventory Item | Admin Panel</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=10">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font-Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex items-center justify-center p-4 sm:p-8 relative overflow-x-hidden">
+
+    <!-- Background Accents -->
+    <div class="fixed top-0 right-1/4 w-[500px] h-[500px] bg-indigo-100/60 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-0 left-1/4 w-[500px] h-[500px] bg-emerald-100/60 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Card Wrapper -->
+    <div class="w-full max-w-3xl bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-3xl shadow-xl shadow-slate-200/50 overflow-hidden relative z-10">
+
+        <!-- Header -->
+        <div class="px-6 py-6 sm:px-8 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2 text-[11px] font-bold text-indigo-600 uppercase tracking-widest">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    Catalog Management
+                </div>
+                <h2 class="font-heading text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Create Inventory Item</h2>
+                <p class="text-xs text-slate-500 font-medium">Add products with category, formulation details &amp; up to 3 images</p>
+            </div>
+            <a href="/admin/dashboard" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 border border-slate-200/80 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-all shadow-sm" title="Back to Dashboard">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </a>
+        </div>
+
+        <!-- Form (Multer Support Enabled via multipart/form-data) -->
+        <form id="createItemForm" action="/admin/items" method="POST" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-6">
+
+            <!-- Product Name & Category -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Product Name <span class="text-rose-500">*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        placeholder="e.g. Multivitamin Tablets"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                    >
+                </div>
+
+                <div>
+                    <label for="category" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Category <span class="text-rose-500">*</span>
+                    </label>
+                    <div class="relative">
+                        <select
+                            id="category"
+                            name="category"
+                            required
+                            class="w-full appearance-none px-4 py-2.5 pr-10 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                        >
+                            <option value="">-- Select Category --</option>
+                            <% categories.forEach(cat => { %>
+                                <option value="<%= cat._id %>"><%= cat.name %></option>
+                            <% }) %>
+                        </select>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overview -->
+            <div>
+                <label for="overview" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    Overview
+                </label>
+                <textarea
+                    id="overview"
+                    name="overview"
+                    rows="3"
+                    placeholder="Comprehensive formulation summary and wellness purpose..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                ></textarea>
+            </div>
+
+            <!-- Composition -->
+            <div>
+                <label for="composition" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                    Composition
+                </label>
+                <input
+                    type="text"
+                    id="composition"
+                    name="composition"
+                    placeholder="e.g. Multivitamins, Multiminerals with Grape Seed Extract"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                >
+            </div>
+
+            <!-- Benefits -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label for="benefits" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                        Benefits (One per line)
+                    </label>
+                    <span class="text-[11px] text-slate-400">Each line renders as a bullet point</span>
+                </div>
+                <textarea
+                    id="benefits"
+                    name="benefits"
+                    rows="4"
+                    placeholder="- Daily vitality and nutritional balance support&#10;- Antioxidant-rich wellness nourishment&#10;- Supports active lifestyle performance&#10;- Comprehensive micronutrient supplementation"
+                    class="w-full px-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all leading-relaxed"
+                ></textarea>
+            </div>
+
+            <!-- Dosage Form & Packaging -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                    <label for="dosageForm" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Dosage Form
+                    </label>
+                    <input
+                        type="text"
+                        id="dosageForm"
+                        name="dosageForm"
+                        placeholder="e.g. Tablets"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                    >
+                </div>
+
+                <div>
+                    <label for="packaging" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                        Packaging
+                    </label>
+                    <input
+                        type="text"
+                        id="packaging"
+                        name="packaging"
+                        placeholder="e.g. Blister Packaging / HDPE Bottle"
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50/70 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+                    >
+                </div>
+            </div>
+
+            <!-- Images Upload (Max 3) -->
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <label for="imagesInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+                        Product Images (Max 3)
+                    </label>
+                    <span id="imageCountLabel" class="text-[11px] font-medium text-slate-500">0 / 3 selected</span>
+                </div>
+
+                <label for="imagesInput" class="flex flex-col items-center justify-center w-full px-4 py-6 border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/60 hover:bg-indigo-50/30 rounded-2xl cursor-pointer transition-all text-center">
+                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-indigo-500 mb-2"></i>
+                    <span class="text-sm font-semibold text-slate-700">Click to upload product images</span>
+                    <span class="text-xs text-slate-400 mt-1">PNG, JPG, WEBP up to 3 files</span>
+                    <input id="imagesInput" type="file" name="images" multiple accept="image/*" class="hidden">
+                </label>
+
+                <p id="imageError" class="hidden text-xs font-medium text-rose-600 mt-2"></p>
+
+                <!-- Preview Strip -->
+                <div id="previewContainer" class="grid grid-cols-3 gap-3 mt-4 hidden"></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
+                <a href="/admin/dashboard" class="px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-600 transition-all">
+                    Cancel
+                </a>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/20 flex items-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Save Product</span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const imagesInput = document.getElementById('imagesInput');
+        const previewContainer = document.getElementById('previewContainer');
+        const imageCountLabel = document.getElementById('imageCountLabel');
+        const imageError = document.getElementById('imageError');
+        const createItemForm = document.getElementById('createItemForm');
+
+        function renderPreviews(files) {
+            previewContainer.innerHTML = '';
+            const validFiles = Array.from(files).slice(0, 3);
+
+            if (validFiles.length === 0) {
+                previewContainer.classList.add('hidden');
+                imageCountLabel.textContent = '0 / 3 selected';
+                return;
+            }
+
+            previewContainer.classList.remove('hidden');
+            imageCountLabel.textContent = `${validFiles.length} / 3 selected`;
+
+            validFiles.forEach((file) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const card = document.createElement('div');
+                    card.className = 'relative h-28 rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center overflow-hidden shadow-xs';
+                    card.innerHTML = `<img src="${e.target.result}" alt="Preview" class="max-h-full max-w-full object-contain">`;
+                    previewContainer.appendChild(card);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        imagesInput.addEventListener('change', (e) => {
+            imageError.classList.add('hidden');
+            imageError.textContent = '';
+
+            if (e.target.files.length > 3) {
+                imageError.textContent = 'Maximum 3 images allowed. Only the first 3 images will be kept.';
+                imageError.classList.remove('hidden');
+
+                const dt = new DataTransfer();
+                Array.from(e.target.files).slice(0, 3).forEach((file) => dt.items.add(file));
+                imagesInput.files = dt.files;
+            }
+
+            renderPreviews(imagesInput.files);
+        });
+
+        createItemForm.addEventListener('submit', (e) => {
+            if (imagesInput.files.length > 3) {
+                e.preventDefault();
+                imageError.textContent = 'You can upload at most 3 images.';
+                imageError.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
