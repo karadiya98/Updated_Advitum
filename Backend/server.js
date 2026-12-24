@@ -149,6 +149,8 @@ app.post('/admin/items', upload.array('images', 3), async (req, res) => {
     }
 });
 
+
+
 // ITEM UPDATE: Render Form
 app.get('/admin/items/:id/edit', async (req, res) => {
     try {
@@ -159,6 +161,11 @@ app.get('/admin/items/:id/edit', async (req, res) => {
     } catch (err) {
         res.status(500).send(err.message);
     }
+});
+
+// CATEGORY CREATE: Render Form
+app.get('/admin/categories/new', (req, res) => {
+    res.render('new-category'); // apni EJS view file ka naam check kar lein
 });
 
 // ITEM UPDATE: Process Action with Multer Middleware
@@ -198,6 +205,8 @@ app.post('/admin/items/:id/delete', async (req, res) => {
 });
 
 app.get('/admin/login', (req, res) => res.render('login'));
+
+
 
 app.get('/admin/dashboard', async (req, res) => {
     try {
