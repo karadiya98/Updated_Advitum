@@ -1,30 +1,25 @@
-require('dotenv').config({
-    path: fsExistsEnv()
-});
-
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const mongoose = require('mongoose');
 const multer = require('multer');
-const fs = require('fs');
+
+const localEnv = path.join(__dirname, '.env');
+require('dotenv').config({
+    path: fs.existsSync(localEnv) ? localEnv : path.join(__dirname, '..', '.env')
+});
 
 const Item = require('./models/items');
 const Category = require('./models/category');
 
 const app = express();
 
-function fsExistsEnv() {
-    const localEnv = path.join(__dirname, '.env');
-    if (fs.existsSync(localEnv)) return localEnv;
-    return path.join(__dirname, '..', '.env');
-}
-
 // --- SYSTEM CONFIGURATION VARIABLES ---
 const PORT = process.env.PORT || 3000;
 const DB_CONNECTION_STRING =
     process.env.MONGO_URI ||
     "mongodb+srv://Shafisos:Shafisos%407860@cluster0.hpalc6m.mongodb.net/Updated_Advitum?retryWrites=true&w=majority";
-    
+
 if (!DB_CONNECTION_STRING) {
     console.error('FATAL ERROR: Set MONGO_URI or MONGODB_URI in .env or Render Environment variables.');
     process.exit(1);
