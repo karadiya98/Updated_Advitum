@@ -1552,9 +1552,7 @@ main {
                 <a href="/certifications" class="nav-link-item">Certifications</a>
             </div>
 
-            <div class="nav-item">
-                <a href="/division" class="nav-link-item">Pharma Division</a>
-            </div>
+          
 
             <div class="nav-item">
                 <a href="/blog" class="nav-link-item">Blog</a>
@@ -1566,6 +1564,86 @@ main {
         </nav>
     </div>
 </header>
+
+
+<section class="product-showcase-section" id="product-banners">
+    <style>
+        .product-showcase-section {
+            padding: 40px 20px;
+            margin: 60px 0 0 0; /* Upar se margin add kiya */
+            background: transparent;
+            box-sizing: border-box;
+        }
+        .product-showcase-section * {
+            box-sizing: border-box;
+        }
+        .product-showcase-section .wrapper {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .product-showcase-section .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .product-showcase-section .image-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .product-showcase-section {
+                padding: 24px 16px;
+                margin-top: 24px; /* Mobile ke liye upar se margin */
+            }
+        }
+        .product-showcase-section .image-box {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #f1f5f9;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(15, 23, 42, 0.06);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .product-showcase-section .image-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.14);
+        }
+        .product-showcase-section .image-box img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .product-showcase-section .image-box:hover img {
+            transform: scale(1.04);
+        }
+        @media (max-width: 768px) {
+            .product-showcase-section .image-box img {
+                height: 280px;
+            }
+        }
+    </style>
+
+    <div class="wrapper">
+        <div class="image-grid">
+            
+            <!-- Image 1 -->
+            <div class="image-box">
+                <img src="neuraproduct.png" alt="Product Showcase 1">
+            </div>
+
+            <!-- Image 2 -->
+            <div class="image-box">
+                <img src="pharmaproduct.png" alt="Product Showcase 2">
+            </div>
+
+        </div>
+    </div>
+</section>>
+
 
     <script id="data-store" type="application/json">
 <%- JSON.stringify(items) %>
@@ -1610,8 +1688,8 @@ main {
                     <img src="/tablogo.png?v=10" alt="AdVitum Healthcare Logo" style="height: 38px; width: auto; object-fit: contain; display: block; flex-shrink: 0;">
                     <h3 style="margin: 0;">AdVitum Healthcare</h3>
                 </div>
-                <p style="margin: 0 0 14px 0; line-height: 1.6; max-width: 440px; overflow-wrap: break-word;">An institutional-grade healthcare export framework operating from India, provisioning bespoke nutraceutical manufacturing and future pharmaceutical products across international domains.</p>
-                <div class="footer-social-channels" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                   <p style="margin: 0 0 14px 0; line-height: 1.6; max-width: 440px; overflow-wrap: break-word;">AdVitum Healthcare is an India-based export company specializing in nutraceutical, wellness, and pharmaceutical export solutions for international healthcare markets.</p>
+                     <div class="footer-social-channels" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
                     <a href="https://www.linkedin.com/company/advitum-healthcare/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                     <a href="https://wa.me/919898265440" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                     <a href="#" aria-label="Global Web"><i class="fa-solid fa-globe"></i></a>

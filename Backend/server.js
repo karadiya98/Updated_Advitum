@@ -60,6 +60,7 @@ const storage = multer.diskStorage({
     }
 });
 
+
 const upload = multer({ storage: storage });
 
 // Helper function to handle image array formatting from body inputs (Fallback)
@@ -93,7 +94,6 @@ app.get('/product', async (req, res) => {
 app.get('/label', (req, res) => res.render('label'));
 app.get('/exportservices', (req, res) => res.render('exportservices'));
 app.get('/certifications', (req, res) => res.render('certifications'));
-app.get('/division', (req, res) => res.render('division'));
 app.get('/blog', (req, res) => res.render('blog'));
 app.get('/contact', (req, res) => res.render('contact'));
 app.get('/company', (req, res) => res.render('company'));
