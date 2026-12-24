@@ -21,8 +21,10 @@ function fsExistsEnv() {
 
 // --- SYSTEM CONFIGURATION VARIABLES ---
 const PORT = process.env.PORT || 3000;
-const DB_CONNECTION_STRING = process.env.MONGO_URI || process.env.MONGODB_URI;
-
+const DB_CONNECTION_STRING =
+    process.env.MONGO_URI ||
+    "mongodb+srv://Shafisos:Shafisos%407860@cluster0.hpalc6m.mongodb.net/Updated_Advitum?retryWrites=true&w=majority";
+    
 if (!DB_CONNECTION_STRING) {
     console.error('FATAL ERROR: Set MONGO_URI or MONGODB_URI in .env or Render Environment variables.');
     process.exit(1);
