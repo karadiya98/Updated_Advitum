@@ -15,7 +15,7 @@ const app = express();
 // --- SYSTEM CONFIGURATION VARIABLES ---
 const PORT = process.env.PORT || 3000;
 // Local MongoDB use kar rahe hain toh:
-const DB_CONNECTION_STRING = "your_database_url ";
+const DB_CONNECTION_STRING = "mongodb+srv://Shafisos:Shafisos%407860@cluster0.hpalc6m.mongodb.net/updated_advitum?retryWrites=true&w=majority";
 
 // Agar MongoDB Atlas (Cloud) use kar rahe hain toh:
 // const DB_CONNECTION_STRING = "mongodb+srv://<username>:<password>@cluster0.mongodb.net/myDatabase";
