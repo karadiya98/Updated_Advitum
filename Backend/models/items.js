@@ -37,12 +37,13 @@ const itemSchema = new mongoose.Schema({
     },
     images: {
         type: [String],
+        default: [],
         validate: [arrayLimit, '{PATH} exceeds the limit of 3']
     }
 }, { timestamps: true });
 
 function arrayLimit(val) {
-    return val.length <= 3;
+    return Array.isArray(val) && val.length <= 3;
 }
 
 module.exports = mongoose.model('Item', itemSchema);

@@ -91,33 +91,59 @@
                 </div>
             </div>
 
-            <% if (item.images && item.images.length) { %>
+            <!-- Current Images (3 Slots) -->
             <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Current images</p>
+                <% const currentImgs = (item.images || []).slice(0, 3); %>
+                <div class="flex items-center justify-between mb-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Current images</p>
+                    <span class="text-[11px] font-medium text-slate-500"><%= currentImgs.length %> / 3 saved</span>
+                </div>
                 <div class="grid grid-cols-3 gap-3">
-                    <% item.images.slice(0, 3).forEach(function(img) { %>
-                        <div class="h-28 rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center overflow-hidden">
-                            <img src="<%= img %>" alt="" class="max-h-full max-w-full object-contain">
-                        </div>
+                    <% [0, 1, 2].forEach(function(idx) { const img = currentImgs[idx]; %>
+                        <% if (img) { %>
+                            <div class="relative h-28 rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center overflow-hidden">
+                                <span class="absolute top-1.5 left-1.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-900/75 text-white"><%= idx + 1 %></span>
+                                <img src="<%= img %>" alt="Image <%= idx + 1 %>" class="max-h-full max-w-full object-contain">
+                            </div>
+                        <% } else { %>
+                            <div class="h-28 rounded-xl border border-dashed border-slate-200 bg-slate-50/80 flex flex-col items-center justify-center text-slate-400">
+                                <i class="fa-regular fa-image text-lg mb-1"></i>
+                                <span class="text-[11px] font-medium">Slot <%= idx + 1 %></span>
+                            </div>
+                        <% } %>
                     <% }) %>
                 </div>
                 <p class="text-[11px] text-slate-400 mt-2">Upload new files only if you want to replace these. Leave empty to keep them.</p>
             </div>
-            <% } %>
 
+            <!-- Replace Images (3 Individual Slots) -->
             <div>
                 <div class="flex items-center justify-between mb-2">
-                    <label for="imagesInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Replace images (max 3)</label>
+                    <span class="block text-xs font-bold uppercase tracking-wider text-slate-700">Replace images (up to 3)</span>
                     <span id="imageCountLabel" class="text-[11px] font-medium text-slate-500">0 / 3 selected</span>
                 </div>
-                <label for="imagesInput" class="flex flex-col items-center justify-center w-full px-4 py-6 border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/60 hover:bg-indigo-50/30 rounded-2xl cursor-pointer transition-all text-center">
-                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-indigo-500 mb-2"></i>
-                    <span class="text-sm font-semibold text-slate-700">Click to upload product images</span>
-                    <span class="text-xs text-slate-400 mt-1">PNG, JPG, WEBP — up to 3 files</span>
-                    <input id="imagesInput" type="file" name="images" multiple accept="image/*" class="hidden">
-                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <% [0, 1, 2].forEach((idx) => { %>
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3 flex flex-col gap-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Image <%= idx + 1 %></span>
+                                <button type="button" data-clear-slot="<%= idx %>" class="hidden text-[11px] font-semibold text-rose-600 hover:text-rose-700 cursor-pointer">Clear</button>
+                            </div>
+                            <label for="editSlotInput<%= idx %>" class="relative h-28 rounded-xl border border-dashed border-slate-300 hover:border-indigo-400 bg-white flex items-center justify-center overflow-hidden cursor-pointer transition-all">
+                                <img id="editSlotPreview<%= idx %>" src="" alt="Replacement <%= idx + 1 %>" class="hidden max-h-full max-w-full object-contain p-2">
+                                <div id="editSlotPlaceholder<%= idx %>" class="flex flex-col items-center justify-center text-slate-400">
+                                    <i class="fa-solid fa-cloud-arrow-up text-lg text-indigo-500 mb-1"></i>
+                                    <span class="text-[11px] font-medium">Choose file</span>
+                                </div>
+                                <input id="editSlotInput<%= idx %>" type="file" accept="image/*" class="hidden">
+                            </label>
+                        </div>
+                    <% }) %>
+                </div>
+
+                <input id="imagesInput" type="file" name="images" multiple accept="image/*" class="hidden">
                 <p id="imageError" class="hidden text-xs font-medium text-rose-600 mt-2"></p>
-                <div id="previewContainer" class="grid grid-cols-3 gap-3 mt-4 hidden"></div>
             </div>
 
             <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-3">
@@ -131,40 +157,70 @@
     </div>
 
     <script>
+        const slotFiles = [null, null, null];
         const imagesInput = document.getElementById('imagesInput');
-        const previewContainer = document.getElementById('previewContainer');
         const imageCountLabel = document.getElementById('imageCountLabel');
         const imageError = document.getElementById('imageError');
+        const editItemForm = document.getElementById('editItemForm');
 
-        imagesInput.addEventListener('change', (e) => {
-            imageError.classList.add('hidden');
-            let files = Array.from(e.target.files || []);
-            if (files.length > 3) {
-                imageError.textContent = 'Maximum 3 images. Only the first 3 will be kept.';
-                imageError.classList.remove('hidden');
-                const dt = new DataTransfer();
-                files.slice(0, 3).forEach((file) => dt.items.add(file));
-                imagesInput.files = dt.files;
-                files = Array.from(imagesInput.files);
-            }
-            previewContainer.innerHTML = '';
-            if (!files.length) {
-                previewContainer.classList.add('hidden');
-                imageCountLabel.textContent = '0 / 3 selected';
-                return;
-            }
-            previewContainer.classList.remove('hidden');
-            imageCountLabel.textContent = files.length + ' / 3 selected';
-            files.forEach((file) => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    const card = document.createElement('div');
-                    card.className = 'relative h-28 rounded-xl border border-slate-200 bg-white p-2 flex items-center justify-center overflow-hidden';
-                    card.innerHTML = '<img src="' + ev.target.result + '" alt="Preview" class="max-h-full max-w-full object-contain">';
-                    previewContainer.appendChild(card);
-                };
-                reader.readAsDataURL(file);
+        function syncSlotsToFormInput() {
+            const dt = new DataTransfer();
+            let count = 0;
+
+            slotFiles.forEach((file, idx) => {
+                const img = document.getElementById(`editSlotPreview${idx}`);
+                const placeholder = document.getElementById(`editSlotPlaceholder${idx}`);
+                const clearBtn = document.querySelector(`[data-clear-slot="${idx}"]`);
+
+                if (file) {
+                    dt.items.add(file);
+                    count += 1;
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        img.src = ev.target.result;
+                        img.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    img.src = '';
+                    img.classList.add('hidden');
+                    placeholder.classList.remove('hidden');
+                    clearBtn.classList.add('hidden');
+                }
             });
+
+            imagesInput.files = dt.files;
+            imageCountLabel.textContent = `${count} / 3 selected`;
+        }
+
+        [0, 1, 2].forEach((idx) => {
+            const input = document.getElementById(`editSlotInput${idx}`);
+            const clearBtn = document.querySelector(`[data-clear-slot="${idx}"]`);
+
+            input.addEventListener('change', (e) => {
+                imageError.classList.add('hidden');
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                slotFiles[idx] = file;
+                syncSlotsToFormInput();
+            });
+
+            clearBtn.addEventListener('click', () => {
+                slotFiles[idx] = null;
+                input.value = '';
+                syncSlotsToFormInput();
+            });
+        });
+
+        editItemForm.addEventListener('submit', (e) => {
+            syncSlotsToFormInput();
+            if (imagesInput.files.length > 3) {
+                e.preventDefault();
+                imageError.textContent = 'You can upload at most 3 images.';
+                imageError.classList.remove('hidden');
+            }
         });
     </script>
 </body>

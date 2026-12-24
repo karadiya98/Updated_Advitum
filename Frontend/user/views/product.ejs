@@ -1652,14 +1652,13 @@ main {
 <div class="catalog-container">
     <!-- Category Navbar -->
     <nav class="cat-nav-container" id="categoryNav">
-        <button class="nav-btn active" data-id="all">All Inventory</button>
+        <button type="button" class="nav-btn active" data-id="all">All Inventory</button>
         <% categories.forEach(category => { %>
-            <button class="nav-btn" data-id="<%= category._id %>"><%= category.name %></button>
+            <button type="button" class="nav-btn" data-id="<%= category._id %>"><%= category.name %></button>
         <% }) %>
     </nav>
 
     <div class="workspace-layout">
-
         <!-- Sidebar Items List -->
         <aside class="sidebar-list">
             <div class="search-box">
@@ -1670,11 +1669,10 @@ main {
 
         <!-- Display Panel -->
         <main class="display-panel" id="displayPanel">
-            <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #64748b;">
+            <div class="empty-state">
                 <h3>Select a product to view details</h3>
             </div>
         </main>
-
     </div>
 </div>
 
